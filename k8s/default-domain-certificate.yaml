@@ -1,0 +1,8 @@
+apiVersion: approuting.kubernetes.azure.com/v1alpha1
+kind: DefaultDomainCertificate
+metadata:
+  name: iq-radar-cert
+  namespace: radar-ingress
+spec:
+  target:
+    secret: iq-radar-cert

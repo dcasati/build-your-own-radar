@@ -15,6 +15,7 @@ const { renderQuadrantSubnav } = require('./components/quadrantSubnav')
 const { renderSearch } = require('./components/search')
 const { renderAlternativeRadars } = require('./components/alternativeRadars')
 const { renderButtons } = require('./components/buttons')
+const { renderIqExplorer } = require('./components/iqExplorer')
 const {
   renderRadarQuadrants,
   renderMobileView,
@@ -130,7 +131,6 @@ const Radar = function (size, radar) {
 
   function plotRingNames(quadrantGroup, rings, quadrant) {
     rings.forEach(function (ring, i) {
-      const ringNameWithEllipsis = ring.name().length > 6 ? ring.name().slice(0, 6) + '...' : ring.name()
       if (quadrant.order === 'third' || quadrant.order === 'fourth') {
         quadrantGroup
           .append('text')
@@ -138,7 +138,7 @@ const Radar = function (size, radar) {
           .attr('y', CENTER + 5)
           .attr('x', CENTER + (ringCalculator.getRingRadius(i) + ringCalculator.getRingRadius(i + 1)) / 2)
           .attr('text-anchor', 'middle')
-          .text(ringNameWithEllipsis)
+          .text(ring.name())
       } else {
         quadrantGroup
           .append('text')
@@ -146,7 +146,7 @@ const Radar = function (size, radar) {
           .attr('y', CENTER + 5)
           .attr('x', CENTER - (ringCalculator.getRingRadius(i) + ringCalculator.getRingRadius(i + 1)) / 2)
           .attr('text-anchor', 'middle')
-          .text(ringNameWithEllipsis)
+          .text(ring.name())
       }
     })
   }
@@ -508,6 +508,10 @@ const Radar = function (size, radar) {
   }
 
   function renderFullRadar() {
+    if (document.body.classList.contains('iq-radar-page')) {
+      window.dispatchEvent(new CustomEvent('iq-select-sector', { detail: { name: '' } }))
+      return
+    }
     removeScrollListener()
 
     d3.select('#auto-complete').property('value', '')
@@ -651,12 +655,7 @@ const Radar = function (size, radar) {
       .append('div')
       .attr('class', 'footer-content')
       .append('p')
-      .html(
-        'Powered by <a href="https://www.thoughtworks.com"> Thoughtworks</a>. ' +
-          'By using this service you agree to <a href="https://www.thoughtworks.com/radar/tos">Thoughtworks\' terms of use</a>. ' +
-          'You also agree to our <a href="https://www.thoughtworks.com/privacy-policy">privacy policy</a>, which describes how we will gather, use and protect any personal data contained in your public Google Sheet. ' +
-          'This software is <a href="https://github.com/thoughtworks/build-your-own-radar">open source</a> and available for download and self-hosting.',
-      )
+      .text('Brought you by the IQ GBB team')
   }
 
   function mouseoverQuadrant(order) {
@@ -744,7 +743,7 @@ const Radar = function (size, radar) {
   function plotAlternativeRadars(alternatives, currentSheet) {
     var alternativeSheetButton = alternativeDiv.append('div').classed('multiple-sheet-button-group', true)
 
-    alternativeSheetButton.append('p').text('Choose a sheet to populate radar')
+    alternativeSheetButton.append('p').text('Choose a data file to populate the radar')
     alternatives.forEach(function (alternative) {
       alternativeSheetButton
         .append('div:a')
@@ -776,11 +775,13 @@ const Radar = function (size, radar) {
     renderBanner(renderFullRadar)
 
     if (featureToggles.UIRefresh2022) {
+      const isIqRadar = document.body.classList.contains('iq-radar-page')
+      if (isIqRadar) renderSearch(radarHeader, quadrants)
       renderQuadrantSubnav(radarHeader, quadrants, renderFullRadar)
-      renderSearch(radarHeader, quadrants)
+      if (!isIqRadar) renderSearch(radarHeader, quadrants)
       renderAlternativeRadars(radarFooter, alternatives, currentSheet)
       renderQuadrantTables(quadrants, rings)
-      renderButtons(radarFooter)
+      if (!isIqRadar) renderButtons(radarFooter)
 
       const landingPageElements = document.querySelectorAll('main .home-page')
       landingPageElements.forEach((elem) => {
@@ -831,6 +832,9 @@ const Radar = function (size, radar) {
       renderRadarLegends(radarElement, hasMovementData(quadrants))
       hideTooltipOnScroll(tip)
       addRadarLinkInPdfView()
+      if (document.body.classList.contains('iq-radar-page')) {
+        renderIqExplorer(quadrants, size)
+      }
     }
   }
 

@@ -26,7 +26,7 @@ $.widget('custom.radarcomplete', $.ui.autocomplete, {
   },
 })
 
-const AutoComplete = (el, quadrants, cb) => {
+const AutoComplete = (el, quadrants, cb, onSearchResults) => {
   const blips = quadrants.reduce((acc, quadrant) => {
     return [...acc, ...quadrant.quadrant.blips().map((blip) => ({ blip, quadrant }))]
   }, [])
@@ -39,6 +39,7 @@ const AutoComplete = (el, quadrants, cb) => {
           const searchable = `${blip.name()} ${blip.description()}`.toLowerCase()
           return request.term.split(' ').every((term) => searchable.includes(term.toLowerCase()))
         })
+        if (onSearchResults) onSearchResults(request.term, matches.length)
         response(matches.map((item) => ({ ...item, value: item.blip.name() })))
       },
       select: cb.bind({}),

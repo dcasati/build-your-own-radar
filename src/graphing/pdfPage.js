@@ -9,10 +9,10 @@ const addRadarLinkInPdfView = () => {
 }
 
 const addQuadrantNameInPdfView = (order, quadrantName) => {
-  d3.select(`.quadrant-table.${order}`)
-    .insert('div', ':first-child')
-    .attr('class', 'quadrant-table__name')
-    .text(quadrantName)
+  const quadrantTable = d3.select(`.quadrant-table.${order}`)
+  if (!quadrantTable.select('.quadrant-table__name').empty()) return
+
+  quadrantTable.insert('div', ':first-child').attr('class', 'quadrant-table__name').text(quadrantName)
 }
 
 module.exports = { addPdfCoverTitle, addQuadrantNameInPdfView, addRadarLinkInPdfView }

@@ -5,6 +5,10 @@ node_modules
 
 # testing
 coverage
+spec
+cypress
+*.spec.js
+*.test.js
 
 # production
 build
@@ -12,5 +16,13 @@ dist
 
 # misc
 .DS_Store
+.git
+.github
+.circleci
+.env
+.env.*
+*.pem
+*.key
+*.crt
 
 npm-debug.log*

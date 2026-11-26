@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="/images/favicon.ico" rel="icon" />
+    <link href="/images/iq-radar-favicon.svg" rel="icon" type="image/svg+xml" />
     <link rel="preconnect" href="https://rsms.me/" />
     <link rel="stylesheet" href="https://rsms.me/inter/inter.css" integrity="sha512-byor" crossorigin="anonymous" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,37 +12,21 @@
   </head>
 
   <body>
-    <header class="input-sheet__logo">
-      <div>
-        <span>Powered by</span>
-        <a href="https://www.thoughtworks.com"><img src="/images/tw-logo.png" alt="Thoughtworks logo" /></a>
-      </div>
-    </header>
     <div class="hero-banner">
       <div class="hero-banner__wrapper">
-        <h1 class="hero-banner__title-text">Build your own Radar</h1>
+        <h1 class="hero-banner__title-text">IQ Radar</h1>
       </div>
     </div>
     <main>
       <div id="pdf-cover-page">
         <img class="pdf-banner-image" src="/images/pdf_banner.png" alt="Pdf cover image" width="100%" height="300px" />
         <h1 class="pdf-title"></h1>
-        <div class="pdf-powered-by-text">
-          <span>Powered by</span>
-          <a href="https://www.thoughtworks.com">
-            <img class="pdf-tw-logo" src="/images/tw-logo.png" alt="logo" />
-          </a>
-        </div>
       </div>
       <div class="helper-description home-page">
-        <p>
-          Once you've <a href="https://www.thoughtworks.com/radar/byor">created your Radar</a> you can use this service
-          to generate an interactive version of your Technology Radar. Not sure how?
-          <a href="https://www.thoughtworks.com/radar/byor">Read this first.</a>
-        </p>
+        <p>Explore the named routes, maturity status, prerequisites, and sources in the IQ Radar.</p>
         <span class="loader-text">
-          <span class="loader-text__title">Building your radar...</span>
-          <p>Your Technology Radar will be available in just a few seconds</p>
+          <span class="loader-text__title">Building your IQ Radar...</span>
+          <p>Your IQ Radar will be available in just a few seconds</p>
           <div class="loader-wrapper">
             <div style="animation-delay: 0s"></div>
             <div style="animation-delay: 0.25s"></div>
@@ -51,29 +35,105 @@
           </div>
         </span>
       </div>
+      <section class="iq-radar-context" aria-labelledby="iq-radar-context-title" hidden>
+        <h2 id="iq-radar-context-title">Find the IQ connection you need.</h2>
+        <p>
+          Explore documented connections across Work IQ, Web IQ, Fabric IQ, and Foundry IQ. Select a route to see its
+          availability, requirements, and sources.
+        </p>
+        <p class="iq-radar-updated">Radar data last updated <time datetime="2026-11-23">November 23, 2026</time></p>
+        <details class="iq-radar-guide">
+          <summary>How to read the sectors and rings</summary>
+          <p>
+            Each numbered dot (a blip) represents a specific route to a product, agent, or application—not the whole
+            product.
+          </p>
+          <ol class="iq-radar-start">
+            <li><strong>Choose an IQ</strong><span>Select an IQ to focus on its routes.</span></li>
+            <li><strong>Open a route</strong><span>Select a dot or route name, or search for a product.</span></li>
+            <li>
+              <strong>Check the evidence</strong><span>Read the status, requirements, caveats, and sources.</span>
+            </li>
+          </ol>
+          <h3>Four sectors, four kinds of context</h3>
+          <p>
+            <strong>Work IQ:</strong> workplace context and actions. <strong>Web IQ:</strong> public web information.
+            <strong>Fabric IQ:</strong> business data and definitions. <strong>Foundry IQ:</strong> reusable knowledge
+            bases and retrieval.
+          </p>
+          <h3>Rings describe the route—not a recommendation</h3>
+          <p>
+            Read from the center outward: Built in, Requires setup, Preview, Coming later. Position is not a quality
+            ranking, a customization scale, or a recommendation to adopt. Dots within the same ring are not ranked.
+          </p>
+          <dl class="iq-radar-rings">
+            <div class="iq-radar-rings__native">
+              <dt>Built in</dt>
+              <dd>Part of the product experience. Licensing, permissions, and settings still apply.</dd>
+            </div>
+            <div class="iq-radar-rings__configured">
+              <dt>Requires setup</dt>
+              <dd>
+                A documented connection you or your administrator must configure or publish. Check route details for
+                availability.
+              </dd>
+            </div>
+            <div class="iq-radar-rings__preview">
+              <dt>Preview</dt>
+              <dd>
+                Early access, including Frontier. Eligibility, setup, and limitations vary by route; this is not public
+                GA.
+              </dd>
+            </div>
+            <div class="iq-radar-rings__announced">
+              <dt>Coming later</dt>
+              <dd>Announced, but not yet available for this route.</dd>
+            </div>
+          </dl>
+          <p class="iq-radar-context__note">
+            Ring status applies to the named route only. “New” marks a newly added radar entry, not a newly released
+            product. Routes with no verified state are omitted; absence is not proof that a connection is impossible.
+          </p>
+          <h3>Platform context</h3>
+          <p>
+            Microsoft IQ is the umbrella enterprise-context platform—not a fifth sector or a universal hub. Its shared
+            API and business-plugin pattern is distinct from individual IQ-to-product connections. Business plugins are
+            available through Frontier, which is not public GA; access may require a request or eligibility. See the
+            <a
+              href="https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Microsoft IQ announcement</a
+            >.
+          </p>
+        </details>
+      </section>
       <div id="error-container" class="error-container home-page"></div>
       <div class="input-sheet-form home-page">
-        <p>
-          Enter the URL of your
-          <a href="https://www.thoughtworks.com/radar/byor" target="_blank">Google Sheet, CSV or JSON</a> file below…
-        </p>
+        <p>Load an alternate radar from a CSV or JSON URL.</p>
         <form id="byor-form-submit" method="get">
           <input
             type="text"
             name="documentId"
             id="document-input"
-            placeholder="e.g. https://docs.google.com/spreadsheets/d/<sheetid> or hosted CSV/JSON file"
+            placeholder="e.g. https://example.com/routes.json"
             required=""
           />
-          <input type="submit" value="Build my radar" />
-          <a href="https://www.thoughtworks.com/radar/byor#guide">Need help?</a>
+          <input type="submit" value="Load radar" />
         </form>
       </div>
-      <div class="graph-header"></div>
+      <div class="graph-header" id="iq-radar-explorer" tabindex="-1" aria-label="Explore radar routes"></div>
+      <section class="iq-ring-key" aria-label="Route availability" hidden>
+        <p>From the center outward. Availability applies to each route, not the whole product.</p>
+        <ul>
+          <li><strong>Built in</strong><span>Part of the product</span></li>
+          <li><strong>Requires setup</strong><span>A connection to configure</span></li>
+          <li><strong>Preview</strong><span>Early access; may also need setup</span></li>
+          <li><strong>Coming later</strong><span>Announced, not yet available</span></li>
+        </ul>
+      </section>
       <div id="radar">
-        <p class="no-blip-text">
-          There are no blips on this quadrant, please check your Google sheet/CSV/JSON file once.
-        </p>
+        <p class="no-blip-text">There are no routes in this sector for the selected radar data.</p>
       </div>
       <div class="all-quadrants-mobile show-all-quadrants-mobile"></div>
       <div class="graph-footer"></div>
@@ -81,29 +141,16 @@
     <footer class="home-page">
       <div class="pdf-footer">
         <div class="pdf-powered-by-text">
-          <span>Powered by</span>
-          <a href="https://www.thoughtworks.com">
-            <img class="pdf-tw-logo" src="/images/tw-logo.png" alt="logo" />
-          </a>
-          <div class="pdf-footer-title">Build your own Radar</div>
-          <a class="radar-link" id="generated-radar-link" href="https://radar.thoughtworks.com">
-            radar.thoughtworks.com
-          </a>
+          <div class="pdf-footer-title">IQ Radar</div>
+          <a class="radar-link" id="generated-radar-link" href="/">IQ Radar</a>
         </div>
       </div>
-      <p class="agree-terms">
-        Powered by <a href="https://www.thoughtworks.com"> Thoughtworks</a>. By using this service you agree to
-        <a href="https://www.thoughtworks.com/radar/tos">Thoughtworks' terms of use</a>. You also agree to our
-        <a href="https://www.thoughtworks.com/privacy-policy">privacy policy</a>, which describes how we will gather,
-        use and protect any personal data contained in your public Google Sheet. This software is
-        <a href="https://github.com/thoughtworks/build-your-own-radar">open source</a> and available for download and
-        self-hosting.
-      </p>
+      <p class="iq-radar-footer-credit">Brought you by the IQ GBB team</p>
     </footer>
     <div class="pdf-page-footer">
-      <div class="footer-left">radar.thoughtworks.com</div>
+      <div class="footer-left">IQ Radar</div>
       <div class="footer-right">
-        Build your own radar, <span class="footer-date">dd/mm/yyyy</span> | <span class="footer-page-number">00</span>
+        <span class="footer-date">dd/mm/yyyy</span> | <span class="footer-page-number">00</span>
       </div>
     </div>
   </body>

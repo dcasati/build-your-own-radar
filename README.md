@@ -1,252 +1,81 @@
-[![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/thoughtworks/build-your-own-radar?sort=semver)](https://github.com/thoughtworks/build-your-own-radar/releases/latest)
-[![Thoughtworks](https://circleci.com/gh/thoughtworks/build-your-own-radar.svg?style=shield)](https://circleci.com/gh/thoughtworks/build-your-own-radar)
-[![Stars](https://badgen.net/github/stars/thoughtworks/build-your-own-radar)](https://github.com/thoughtworks/build-your-own-radar)
-[![Docker Hub Pulls](https://img.shields.io/docker/pulls/wwwthoughtworks/build-your-own-radar.svg)](https://hub.docker.com/r/wwwthoughtworks/build-your-own-radar)
-[![GitHub contributors](https://badgen.net/github/contributors/thoughtworks/build-your-own-radar?color=cyan)](https://github.com/thoughtworks/build-your-own-radar/graphs/contributors)
-[![Prettier-Standard Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://github.com/sheerun/prettier-standard)
-[![AGPL License](https://badgen.net/github/license/thoughtworks/build-your-own-radar)](https://github.com/thoughtworks/build-your-own-radar)
+# IQ Radar
 
-A library that generates an interactive radar, inspired by [thoughtworks.com/radar](http://thoughtworks.com/radar).
+IQ Radar presents documented integration routes across Work IQ, Web IQ, Fabric IQ, and Foundry IQ in a single four-sector radar. Microsoft IQ is shown as the umbrella enterprise-context platform, not as a fifth sector or a universal hub.
 
-## Demo
+Each route is represented by a blip. Select a blip to inspect its status, prerequisites, caveats, and cited sources. The rings describe the maturity of the specific route:
 
-You can see this in action at https://radar.thoughtworks.com. If you plug in [this data](https://docs.google.com/spreadsheets/d/1GBX3-jzlGkiKpYHF9RvVtu6GxSrco5OYTBv9YsOTXVg/edit#gid=0) you'll see [this visualization](https://radar.thoughtworks.com/?sheetId=https%3A%2F%2Fdocs.google.com%2Fspreadsheets%2Fd%2F1GBX3-jzlGkiKpYHF9RvVtu6GxSrco5OYTBv9YsOTXVg%2Fedit%23gid%3D0).
+The default IQ Radar puts **Find a connection** search and **All IQs** filters directly below a short introduction. Expand **How to read the sectors and rings** for usage guidance, platform context, and full availability definitions; a compact ring key stays beside the explorer. The rings are not adoption recommendations or quality rankings, and preview routes may also require setup.
 
-## How To Use
+On desktop, selecting an IQ or route smoothly zooms into its sector while the detail panel and map layout stay in place. **All IQs** animates back to the full radar; hovering highlights a sector. Reduced-motion preferences skip the zoom and fades, and rapid selections interrupt the previous zoom. On smaller screens, IQ choices lead to a readable route list and inline detail panel. Search reports when no connections match. **Copy link** copies a bookmarkable URL based on the IQ and route name, not the plotted number; **Link to this route** remains available if clipboard access is blocked. Browser Back/Forward restores route and IQ selection. Close details (or Escape within the panel) returns focus to the initiating control without waiting for animation timers. Alternate radar datasets retain their existing interactions.
 
-The easiest way to use the app out of the box is to provide a _public_ Google Sheet ID from which all the data will be fetched. You can enter that ID into the input field and your radar will be generated once you click the submit button. The data must conform to the format below for the radar to be generated correctly.
+| Ring           | Meaning                                                                                                            |
+| -------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Built in       | Part of the product experience. Licensing, permissions, and settings still apply.                                  |
+| Requires setup | A documented connection you or your administrator must configure or publish. Check route details for availability. |
+| Preview        | Early access, including Frontier. Eligibility, setup, and limitations vary by route; this is not public GA.        |
+| Coming later   | Announced, but not yet available for this route.                                                                   |
 
-### Setting up your data
+Status applies to the named route only. The shared Microsoft IQ API and business-plugin pattern is distinct from individual IQ-to-product connections. Business plugins are available through Frontier and access may require a request or eligibility.
 
-You need to make your data public in a form we can digest.
+## Run locally
 
-Create a Google Sheet. Give it at least the below column headers, and put in the content that you want:
+Requirements: Node.js 18 or later and npm 9 or later.
 
-| name          | ring   | quadrant               | isNew | description                                             |
-| ------------- | ------ | ---------------------- | ----- | ------------------------------------------------------- |
-| Composer      | adopt  | tools                  | TRUE  | Although the idea of dependency management ...          |
-| Canary builds | trial  | techniques             | FALSE | Many projects have external code dependencies ...       |
-| Apache Kylin  | assess | platforms              | TRUE  | Apache Kylin is an open source analytics solution ...   |
-| JSF           | hold   | languages & frameworks | FALSE | We continue to see teams run into trouble using JSF ... |
-
-### Want to show blip movement information?
-
-If you want to show movement of blips, add the optional column `status` to your dataset.
-
-This column accepts the following case-insensitive values :
-
-- `New` - appearing on the radar for the first time
-- `Moved In` - moving towards the center of the radar
-- `Moved Out` - moving towards the edge of the radar
-- `No Change` - no change in position
-
-### Sharing the sheet
-
-- In Google Sheets, click on "Share".
-- On the pop-up that appears, set the General Access as "Anyone with the link" and add "Viewer" permission.
-- Use the URL link of the sheet.
-
-The URL will be similar to [https://docs.google.com/spreadsheets/d/1waDG0_W3-yNiAaUfxcZhTKvl7AUCgXwQw8mdPjCz86U/edit](https://docs.google.com/spreadsheets/d/1waDG0_W3-yNiAaUfxcZhTKvl7AUCgXwQw8mdPjCz86U/edit). In theory we are only interested in the part between '/d/' and '/edit' but you can use the whole URL if you want.
-
-### Using private Google Sheet
-
-When using a private Google Sheet as your input, you will be prompted with a Google One Tap Login popup. Once you have logged in with the appropriate Google Account and authorized our app to access the sheet, the Radar will be generated.
-
-The input data format for the private sheet is the same as a public Google Sheet.
-
-### Using CSV data
-
-The other way to provide your data is using CSV document format.
-You can enter a publicly accessible URL (not behind any authentication) of a CSV file into the input field on the first page.
-For example, a [raw URL](https://raw.githubusercontent.com/thoughtworks/build-your-own-radar/master/spec/end_to_end_tests/resources/sheet.csv) for a CSV file hosted publicly on GitHub can be used.
-The format is just the same as that of the Google Sheet, the example is as follows:
-
-```
-name,ring,quadrant,isNew,description
-Composer,adopt,tools,TRUE,"Although the idea of dependency management ..."
-Canary builds,trial,techniques,FALSE,"Many projects have external code dependencies ..."
-Apache Kylin,assess,platforms,TRUE,"Apache Kylin is an open source analytics solution ..."
-JSF,hold,languages & frameworks,FALSE,"We continue to see teams run into trouble using JSF ..."
+```sh
+npm install
+npm run dev
 ```
 
-If you do not want to host the CSV file publicly, you can follow [these steps](#advanced-option---docker-image-with-a-csvjson-file-from-the-host-machine) to host the file locally on your BYOR docker instance itself.
+Open the local address printed by webpack-dev-server. The bundled IQ Radar dataset loads by default. To load alternate data, provide a CSV or JSON URL using the form on the page.
 
-**_Note:_** The CSV file parsing is using D3 library, so consult the [D3 documentation](https://github.com/d3/d3-request/blob/master/README.md#csv) for the data format details.
+## Validate
 
-### Using JSON data
-
-Another other way to provide your data is using a JSON array.
-You can enter a publicly accessible URL (not behind any authentication) of a JSON file into the input field on the first page.
-For example, a [raw URL](https://raw.githubusercontent.com/thoughtworks/build-your-own-radar/master/spec/end_to_end_tests/resources/data.json) for a JSON file hosted publicly on GitHub can be used.
-The format of the JSON is an array of objects with the the fields: `name`, `ring`, `quadrant`, `isNew`, and `description`.
-
-An example:
-
-```json
-[
-  {
-    "name": "Composer",
-    "ring": "adopt",
-    "quadrant": "tools",
-    "isNew": "TRUE",
-    "description": "Although the idea of dependency management ..."
-  },
-  {
-    "name": "Canary builds",
-    "ring": "trial",
-    "quadrant": "techniques",
-    "isNew": "FALSE",
-    "description": "Many projects have external code dependencies ..."
-  },
-  {
-    "name": "Apache Kylin",
-    "ring": "assess",
-    "quadrant": "platforms",
-    "isNew": "TRUE",
-    "description": "Apache Kylin is an open source analytics solution ..."
-  },
-  {
-    "name": "JSF",
-    "ring": "hold",
-    "quadrant": "languages & frameworks",
-    "isNew": "FALSE",
-    "description": "We continue to see teams run into trouble using JSF ..."
-  }
-]
+```sh
+npm test -- --runInBand
+npm run build:prod
+npm run lint-prettier:check
 ```
 
-If you do not want to host the JSON file publicly, you can follow [these steps](#advanced-option---docker-image-with-a-csvjson-file-from-the-host-machine) to host the file locally on your BYOR docker instance itself.
+## Deploy to AKS
 
-**_Note:_** The JSON file parsing is using D3 library, so consult the [D3 documentation](https://github.com/d3/d3-request/blob/master/README.md#json) for the data format details.
+The Dockerfile builds the static site in a Node stage and serves only the production files from an unprivileged NGINX image. The app runs with a read-only root filesystem in the `radar` namespace, whose Pod Security policy is `restricted`. AKS Application Routing's Gateway API terminates HTTPS using its managed default domain and TLS certificate; its managed proxy runs in the separate `radar-ingress` namespace under `baseline` enforcement because the proxy doesn't set a seccomp profile required by `restricted`. The Gateway accepts routes only from `radar`. The managed default-domain feature is currently in preview and is not covered by the AKS SLA. See Microsoft's [managed default domain guide](https://learn.microsoft.com/en-us/azure/aks/app-routing-default-domain). No S3 or CloudFront resources are required for this path. The existing CircleCI deployment workflow remains AWS-specific; these manifests do not replace it.
 
-### Building the radar
+Prerequisites: Azure CLI 2.86.0 or later, `kubectl`, the `aks-preview` extension, an AKS cluster with Application Routing, the managed default domain, and the managed Gateway API implementation enabled, plus ACR push/pull permissions. Set the values below, then build and push the image using ACR Tasks:
 
-Paste the URL in the input field on the home page.
+```sh
+export ACR_NAME="yourregistry"
+export AKS_RESOURCE_GROUP="your-resource-group"
+export AKS_CLUSTER="your-aks-cluster"
+export IMAGE_TAG="$(git rev-parse --short HEAD)"
 
-That's it!
-
-**_Note:_** When using the BYOR app on [radar.thoughtworks.com](https://radar.thoughtworks.com), the ring and quadrant names should be among the values mentioned in the [example above](#setting-up-your-data). This holds good for Google Sheet, CSV or JSON inputs.
-For a self hosted BYOR app, there is no such condition on the names. Instructions to specify custom names are in the [next section](#more-complex-usage).
-
-Check [this page](https://www.thoughtworks.com/radar/byor) for step by step guidance.
-
-### More complex usage
-
-To create the data representation, you can use the Google Sheet [factory](/src/util/factory.js) methods or CSV/JSON, or you can also insert all your data straight into the code.
-
-The app uses [Google Sheets APIs](https://developers.google.com/sheets/api/reference/rest) to fetch the data from a Google Sheet or [D3.js](https://d3js.org/) if supplied as CSV/JSON, so refer to their documentation for more advanced interaction. The input data is sanitized by whitelisting HTML tags with [sanitize-html](https://github.com/punkave/sanitize-html).
-
-The application uses [webpack](https://webpack.github.io/) to package dependencies and minify all .js and .scss files.
-
-Google OAuth Client ID and API Key can be obtained from your Google Developer Console. OAuth Client ID is mandatory for private Google Sheets, as it is needed for Google Authentication and Authorization of our app.
-
-```
-export CLIENT_ID=[Google Client ID]
+az acr build --registry "$ACR_NAME" --image "iq-radar:$IMAGE_TAG" .
+export ACR_LOGIN_SERVER="$(az acr show --name "$ACR_NAME" --query loginServer --output tsv)"
+az aks get-credentials --resource-group "$AKS_RESOURCE_GROUP" --name "$AKS_CLUSTER"
+az aks check-acr --resource-group "$AKS_RESOURCE_GROUP" --name "$AKS_CLUSTER" --acr "$ACR_LOGIN_SERVER"
 ```
 
-**_Note:_** Make sure to set the "Authorized JavaScript origins" field for the Client ID to the right origin domain, with port, where the app is hosted. Examples: `http://localhost:8080` or `https://radar.thoughtworks.com`.
+Apply the namespace and manifests. The deployment manifest records the image used for this deployment; use `kubectl set image` to switch to a later tag after building it. Wait for the managed certificate and Gateway before checking the HTTPS address:
 
-Optionally, API Key can be set to bypass Google Authentication for public sheets.
-
-```
-export API_KEY=[Google API Key]
-```
-
-To enable Google Tag Manager, add the following environment variable.
-
-```
-export GTM_ID=[GTM ID]
+```sh
+kubectl apply -f k8s/namespace.yaml -f k8s/gateway-namespace.yaml
+kubectl apply -f k8s/
+kubectl set image deployment/iq-radar iq-radar="$ACR_LOGIN_SERVER/iq-radar:$IMAGE_TAG" --namespace radar
+kubectl rollout status deployment/iq-radar --namespace radar
+kubectl wait --for=condition=Available defaultdomaincertificate.approuting.kubernetes.azure.com/iq-radar-cert --namespace radar-ingress --timeout=5m
+kubectl wait --for=condition=Programmed gateway.gateway.networking.k8s.io/iq-radar --namespace radar-ingress --timeout=5m
+curl --fail "https://iq-radar.$(az aks approuting defaultdomain show --resource-group "$AKS_RESOURCE_GROUP" --name "$AKS_CLUSTER" --query domainName --output tsv)/"
 ```
 
-To enable Adobe Launch, add the following environment variable.
+The managed Gateway publishes DNS for the HTTPRoute hostname and presents the trusted TLS certificate. For an existing cluster without the feature enabled, follow the linked Microsoft guide to register the preview feature and enable Application Routing and the managed Gateway API.
+The checked-in Gateway and HTTPRoute hostnames target this cluster; for another cluster, replace them with `iq-radar.<domainName>` from `az aks approuting defaultdomain show`.
 
-```
-export ADOBE_LAUNCH_SCRIPT_URL=[Adobe Launch URL]
-```
+## Data
 
-To specify custom ring and/or quadrant names, add the following environment variables with the desired values.
+The default route data is in [`src/microsoft-iq-radar.json`](src/microsoft-iq-radar.json). Route descriptions include source links and caveats where available. Routes with unknown or unverified status are omitted.
+When changing the curated route data, update the visible `Radar data last updated` date and its `datetime` attribute in `src/index.html` to the date of the content change. This date describes the data, not a page load or deployment.
+The bundled dataset retains its existing classification keys (`Native GA`, `Configured`, `Preview`, `Announced`); the IQ Radar displays them as `Built in`, `Requires setup`, `Preview`, and `Coming later`. Alternate radar datasets keep their own labels.
 
-```
-export RINGS='["Adopt", "Trial", "Assess", "Hold"]'
-export QUADRANTS='["Techniques", "Platforms", "Tools", "Languages & Frameworks"]'
-```
+## Programmatic Web IQ updates
 
-## Docker Image
-
-We have released BYOR as a docker image for our users. The image is available in our [DockerHub Repo](https://hub.docker.com/r/wwwthoughtworks/build-your-own-radar/). To pull and run the image, run the following commands.
-
-```
-$ docker pull wwwthoughtworks/build-your-own-radar
-$ docker run --rm -p 8080:80 -e CLIENT_ID="[Google Client ID]" wwwthoughtworks/build-your-own-radar:latest
-$ open http://localhost:8080
-```
-
-**_Notes:_**
-
-- The other environment variables mentioned in the previous section can be used with `docker run` as well.
-- Docker images for all the [releases](https://github.com/thoughtworks/build-your-own-radar/releases) are available with their respective tags (eg: `wwwthoughtworks/build-your-own-radar:v1.0.0`).
-
-### Advanced option - Docker image with a CSV/JSON file from the host machine
-
-You can check your setup by clicking on "Build my radar" and by loading the `csv`/`json` file from these locations:
-
-- http://localhost:8080/files/radar.csv
-- http://localhost:8080/files/radar.json
-
-```
-$ docker pull wwwthoughtworks/build-your-own-radar
-$ docker run --rm -p 8080:80 -e SERVER_NAMES="localhost 127.0.0.1" -v /mnt/radar/files/:/opt/build-your-own-radar/files wwwthoughtworks/build-your-own-radar:latest
-$ open http://localhost:8080
-```
-
-This will:
-
-- Spawn a server that will listen locally on port 8080.
-- Mount the host volume on `/mnt/radar/files/` into the container on `/opt/build-your-own-radar/files/`.
-- Open http://localhost:8080 and for the URL enter: `http://localhost:8080/files/<NAME_OF_YOUR_FILE>.<EXTENSION_OF_YOUR_FILE[csv/json]>`. It needs to be a csv/json file.
-
-You can now work locally on your machine, updating the csv/json file and render the result back on your browser.
-There is a sample csv and json file placed in `spec/end_to_end_tests/resources/localfiles/` for reference.
-
-**_Notes:_**
-
-- If API Key is also available, same can be provided to the `docker run` command as `-e API_KEY=[Google API Key]`.
-- For setting the `publicPath` in the webpack config while using this image, the path can be passed as an environment variable called `ASSET_PATH`.
-
-## Contribute
-
-All tasks are defined in `package.json`.
-
-Pull requests are welcome; please write tests whenever possible.
-Make sure you have nodejs installed. You can run `nvm use` to use the version used by this repo.
-
-- `git clone git@github.com:thoughtworks/build-your-own-radar.git`
-- `npm install`
-- `npm run quality` - to run the linter and the unit tests
-- `npm run dev` - to run application in localhost:8080. This will watch the .js and .css files and rebuild on file changes
-
-## End to End Tests
-
-To run End to End tests, start the dev server and follow the required steps below:
-
-- To run in headless mode:
-
-  - add a new environment variable `TEST_URL` and set it to 'http://localhost:8080'
-  - `npm run test:e2e-headless`
-
-- To run in debug mode:
-  - add a new environment variable `TEST_URL` and set it to 'http://localhost:8080'
-  - `npm run e2e`
-  - Select 'E2E Testing' and choose the browser
-  - Click on the spec to run it's tests
-
-**_Notes:_**
-
-- Currently, end to end tests are not supported for private Google Sheets, as it requires interacting with the Google One Tap popup.
-- To run end to end tests for public Google Sheets, the `CLIENT_ID` and `API_KEY` environment variables need to set as well (steps details [here](#more-complex-usage)), to provide Cypress with an authenticated session (without having to interact with Google's auth popups).
-
-### Don't want to install node? Run with one line docker
-
-     $ docker run -p 8080:8080 -v $PWD:/app -w /app -it node:18 /bin/sh -c 'npm install && npm run dev'
-
-After building it will start on `localhost:8080`.
+Use the [Web IQ updater guide](docs/web-iq-radar-updater.md) to gather Web IQ search evidence and generate a reviewed candidate dataset. The updater does not overwrite the curated radar data.
+The same guide describes the suspended monthly AKS review CronJob and the credentials, model, and review steps needed before enabling it.

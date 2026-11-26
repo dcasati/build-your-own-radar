@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: iq-radar
+  namespace: radar-ingress
+spec:
+  gatewayClassName: approuting-istio
+  listeners:
+    - name: https
+      hostname: iq-radar.6b049970a43efd0001b31bca.westus2.aksapp.io
+      port: 443
+      protocol: HTTPS
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: iq-radar-cert
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              app.kubernetes.io/name: iq-radar

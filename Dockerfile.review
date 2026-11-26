@@ -1,0 +1,6 @@
+FROM node:26-alpine
+
+WORKDIR /app
+COPY --chown=node:node scripts/web-iq-radar.js scripts/monthly-radar-review.js ./scripts/
+USER node
+CMD ["node", "scripts/monthly-radar-review.js"]

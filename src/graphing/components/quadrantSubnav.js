@@ -14,6 +14,10 @@ function addListItem(quadrantList, name, callback) {
     .attr('role', 'tab')
     .text(name)
     .on('click', function (e) {
+      if (document.body.classList.contains('iq-radar-page')) {
+        callback()
+        return
+      }
       d3.select('#radar').classed('no-blips', false)
       d3.select('#auto-complete').property('value', '')
       removeScrollListener()
@@ -40,6 +44,21 @@ function addListItem(quadrantList, name, callback) {
 }
 
 function renderQuadrantSubnav(radarHeader, quadrants, renderFullRadar) {
+  if (document.body.classList.contains('iq-radar-page')) {
+    const nav = radarHeader.append('nav').classed('iq-nav', true).attr('aria-label', 'Filter by IQ')
+    ;['All IQs', ...quadrants.map((quadrant) => quadrant.quadrant.name())].forEach((name, index) => {
+      nav
+        .append('button')
+        .attr('type', 'button')
+        .attr('aria-pressed', index === 0 ? 'true' : 'false')
+        .attr('data-iq', index === 0 ? '' : name)
+        .text(name)
+        .on('click', () =>
+          window.dispatchEvent(new CustomEvent('iq-select-sector', { detail: { name: index === 0 ? '' : name } })),
+        )
+    })
+    return
+  }
   const subnavContainer = radarHeader.append('nav').classed('quadrant-subnav', true)
 
   const subnavDropdown = subnavContainer

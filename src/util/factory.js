@@ -14,18 +14,30 @@ const Ring = require('../models/ring')
 const Blip = require('../models/blip')
 const GraphingRadar = require('../graphing/radar')
 const MalformedDataError = require('../exceptions/malformedDataError')
-const SheetNotFoundError = require('../exceptions/sheetNotFoundError')
 const ContentValidator = require('./contentValidator')
-const Sheet = require('./sheet')
 const ExceptionMessages = require('./exceptionMessages')
-const GoogleAuth = require('./googleAuth')
 const config = require('../config')
 const featureToggles = config().featureToggles
-const { getDocumentOrSheetId, getSheetName } = require('./urlUtils')
+const { getDocumentOrSheetId } = require('./urlUtils')
 const { getGraphSize, graphConfig, isValidConfig } = require('../graphing/config')
 const InvalidConfigError = require('../exceptions/invalidConfigError')
 const InvalidContentError = require('../exceptions/invalidContentError')
 const FileNotFoundError = require('../exceptions/fileNotFoundError')
+const microsoftIqRingLabels = {
+  'Native GA': 'Built in',
+  Configured: 'Requires setup',
+  Preview: 'Preview',
+  Announced: 'Coming later',
+}
+const microsoftIqRadar = require('../microsoft-iq-radar.json').map((route) => ({
+  ...route,
+  ring: microsoftIqRingLabels[route.ring],
+  status: route.status || '',
+}))
+
+const microsoftIqQuadrants = ['Work IQ', 'Web IQ', 'Fabric IQ', 'Foundry IQ']
+const microsoftIqRings = Object.values(microsoftIqRingLabels)
+
 const plotRadar = function (title, blips, currentRadarName, alternativeRadars) {
   if (title.endsWith('.csv')) {
     title = title.substring(0, title.length - 4)
@@ -143,74 +155,6 @@ const plotRadarGraph = function (title, blips, currentRadarName, alternativeRada
   new GraphingRadar(size, radar).init().plot()
 }
 
-const GoogleSheet = function (sheetReference, sheetName) {
-  var self = {}
-
-  self.build = function () {
-    var sheet = new Sheet(sheetReference)
-    sheet.validate(function (error, apiKeyEnabled) {
-      if (error instanceof SheetNotFoundError) {
-        plotErrorMessage(error, 'sheet')
-        return
-      }
-
-      self.authenticate(false, apiKeyEnabled)
-    })
-  }
-
-  function createBlipsForProtectedSheet(documentTitle, values, sheetNames) {
-    if (!sheetName) {
-      sheetName = sheetNames[0]
-    }
-    values.forEach(function () {
-      var contentValidator = new ContentValidator(values[0])
-      contentValidator.verifyContent()
-      contentValidator.verifyHeaders()
-    })
-
-    const all = values
-    const header = all.shift()
-    var blips = _.map(all, (blip) => new InputSanitizer().sanitizeForProtectedSheet(blip, header))
-    const title = featureToggles.UIRefresh2022 ? documentTitle : documentTitle + ' - ' + sheetName
-    featureToggles.UIRefresh2022
-      ? plotRadarGraph(title, blips, sheetName, sheetNames)
-      : plotRadar(title, blips, sheetName, sheetNames)
-  }
-
-  self.authenticate = function (force = false, apiKeyEnabled, callback) {
-    GoogleAuth.loadGoogle(force, async function () {
-      self.error = false
-      const sheet = new Sheet(sheetReference)
-      await sheet.getSheet()
-      if (sheet.sheetResponse.status === 403 && !GoogleAuth.gsiInitiated && !force) {
-        // private sheet
-        GoogleAuth.loadGSI()
-      } else {
-        await sheet.processSheetResponse(sheetName, createBlipsForProtectedSheet, (error) => {
-          if (error.status === 403) {
-            self.error = true
-            plotUnauthorizedErrorMessage()
-          } else if (error instanceof MalformedDataError) {
-            plotErrorMessage(error, 'sheet')
-          } else {
-            plotErrorMessage(sheet.createSheetNotFoundError(), 'sheet')
-          }
-        })
-        if (callback) {
-          callback()
-        }
-      }
-    })
-  }
-
-  self.init = function () {
-    plotLoading()
-    return self
-  }
-
-  return self
-}
-
 const CSVDocument = function (url) {
   var self = {}
 
@@ -284,12 +228,6 @@ const JSONFile = function (url) {
   return self
 }
 
-const DomainName = function (url) {
-  var search = /.+:\/\/([^\\/]+)/
-  var match = search.exec(decodeURIComponent(url.replace(/\+/g, ' ')))
-  return match == null ? null : match[1]
-}
-
 const FileName = function (url) {
   var search = /([^\\/]+)$/
   var match = search.exec(decodeURIComponent(url.replace(/\+/g, ' ')))
@@ -301,10 +239,16 @@ const FileName = function (url) {
 
 const Factory = function () {
   var self = {}
-  var sheet
-
   self.build = function () {
-    if (!isValidConfig()) {
+    const searchParams = new URLSearchParams(window.location.search)
+    const shouldBuildIqRadar = !window.location.search || searchParams.get('radar') === 'iq'
+
+    if (shouldBuildIqRadar) {
+      graphConfig.quadrants = microsoftIqQuadrants
+      graphConfig.rings = microsoftIqRings
+    }
+
+    if (!shouldBuildIqRadar && !isValidConfig()) {
       plotError(new InvalidConfigError(ExceptionMessages.INVALID_CONFIG))
       return
     }
@@ -324,28 +268,30 @@ const Factory = function () {
       }
     })
 
-    const domainName = DomainName(window.location.search.substring(1))
+    if (shouldBuildIqRadar) {
+      document.body.classList.add('iq-radar-page')
+      document.querySelector('.iq-radar-context').hidden = false
+      document.querySelector('.helper-description > p').style.display = 'none'
+      document.querySelector('.helper-description .loader-text').style.display = 'none'
+      plotRadarGraph('IQ Radar', microsoftIqRadar, 'Microsoft IQ', [])
+      return
+    }
 
     const paramId = getDocumentOrSheetId()
     if (paramId && paramId.endsWith('.csv')) {
-      sheet = CSVDocument(paramId)
-      sheet.init().build()
+      const dataDocument = CSVDocument(paramId)
+      dataDocument.init().build()
     } else if (paramId && paramId.endsWith('.json')) {
-      sheet = JSONFile(paramId)
-      sheet.init().build()
-    } else if (domainName && domainName.endsWith('google.com') && paramId) {
-      const sheetName = getSheetName()
-      sheet = GoogleSheet(paramId, sheetName)
-      sheet.init().build()
+      const dataDocument = JSONFile(paramId)
+      dataDocument.init().build()
+    } else if (paramId) {
+      plotError(new InvalidContentError('Only CSV or JSON data URLs are supported.'), 'source')
     } else {
       if (!featureToggles.UIRefresh2022) {
         document.body.style.opacity = '1'
         document.body.innerHTML = ''
         const content = d3.select('body').append('div').attr('class', 'input-sheet')
-        plotLogo(content)
-        const bannerText =
-          '<div><h1>Build your own radar</h1><p>Once you\'ve <a href ="https://www.thoughtworks.com/radar/byor">created your Radar</a>, you can use this service' +
-          ' to generate an <br />interactive version of your Technology Radar. Not sure how? <a href ="https://www.thoughtworks.com/radar/byor">Read this first.</a></p></div>'
+        const bannerText = '<div><h1>IQ Radar</h1></div>'
 
         plotBanner(content, bannerText)
 
@@ -362,7 +308,7 @@ const Factory = function () {
 }
 
 function setDocumentTitle() {
-  document.title = 'Build your own Radar'
+  document.title = 'IQ Radar'
 }
 
 function plotLoading(content) {
@@ -373,10 +319,7 @@ function plotLoading(content) {
 
     setDocumentTitle()
 
-    plotLogo(content)
-
-    var bannerText =
-      '<h1>Building your radar...</h1><p>Your Technology Radar will be available in just a few seconds</p>'
+    var bannerText = '<h1>Loading IQ Radar...</h1>'
     plotBanner(content, bannerText)
     plotFooter(content)
   } else {
@@ -386,13 +329,6 @@ function plotLoading(content) {
   }
 }
 
-function plotLogo(content) {
-  content
-    .append('div')
-    .attr('class', 'input-sheet__logo')
-    .html('<a href="https://www.thoughtworks.com"><img src="/images/tw-logo.png" alt="logo"/ ></a>')
-}
-
 function plotFooter(content) {
   content
     .append('div')
@@ -400,12 +336,7 @@ function plotFooter(content) {
     .append('div')
     .attr('class', 'footer-content')
     .append('p')
-    .html(
-      'Powered by <a href="https://www.thoughtworks.com"> Thoughtworks</a>. ' +
-        'By using this service you agree to <a href="https://www.thoughtworks.com/radar/tos">Thoughtworks\' terms of use</a>. ' +
-        'You also agree to our <a href="https://www.thoughtworks.com/privacy-policy">privacy policy</a>, which describes how we will gather, use and protect any personal data contained in your public Google Sheet. ' +
-        'This software is <a href="https://github.com/thoughtworks/build-your-own-radar">open source</a> and available for download and self-hosting.',
-    )
+    .text('Brought you by the IQ GBB team')
 }
 
 function plotBanner(content, text) {
@@ -417,22 +348,18 @@ function plotForm(content) {
     .append('div')
     .attr('class', 'input-sheet__form')
     .append('p')
-    .html(
-      '<strong>Enter the URL of your <a href="https://www.thoughtworks.com/radar/byor" target="_blank">Google Sheet, CSV or JSON</a> file below…</strong>',
-    )
+    .text('Load an alternate radar from a CSV or JSON URL.')
 
   var form = content.select('.input-sheet__form').append('form').attr('method', 'get')
 
   form
     .append('input')
     .attr('type', 'text')
-    .attr('name', 'sheetId')
-    .attr('placeholder', 'e.g. https://docs.google.com/spreadsheets/d/<sheetid> or hosted CSV/JSON file')
+    .attr('name', 'documentId')
+    .attr('placeholder', 'e.g. https://example.com/routes.json')
     .attr('required', '')
 
-  form.append('button').attr('type', 'submit').append('a').attr('class', 'button').text('Build my radar')
-
-  form.append('p').html("<a href='https://www.thoughtworks.com/radar/byor#guide'>Need help?</a>")
+  form.append('button').attr('type', 'submit').text('Load radar')
 }
 
 function plotErrorMessage(exception, fileType) {
@@ -442,11 +369,7 @@ function plotErrorMessage(exception, fileType) {
     const content = d3.select('body').append('div').attr('class', 'input-sheet')
     setDocumentTitle()
 
-    plotLogo(content)
-
-    const bannerText =
-      '<div><h1>Build your own radar</h1><p>Once you\'ve <a href ="https://www.thoughtworks.com/radar/byor">created your Radar</a>, you can use this service' +
-      ' to generate an <br />interactive version of your Technology Radar. Not sure how? <a href ="https://www.thoughtworks.com/radar/byor">Read this first.</a></p></div>'
+    const bannerText = '<div><h1>IQ Radar</h1></div>'
 
     plotBanner(content, bannerText)
 
@@ -459,19 +382,15 @@ function plotErrorMessage(exception, fileType) {
 
 function plotError(exception, fileType) {
   let message
-  let faqMessage = 'Please check <a href="https://www.thoughtworks.com/radar/byor">FAQs</a> for possible solutions.'
+  let faqMessage = 'Check that you entered a valid URL for a supported data file.'
   if (featureToggles.UIRefresh2022) {
     message = exception.message
-    if (exception instanceof SheetNotFoundError) {
-      const href = 'https://www.thoughtworks.com/radar/byor'
-      faqMessage = `You can also check the <a href="${href}">FAQs</a> for other possible solutions`
-    }
     if (exception instanceof InvalidConfigError) {
       faqMessage = ''
       d3.selectAll('.input-sheet-form form input').attr('disabled', true)
     }
   } else {
-    const fileTypes = { sheet: 'Google Sheet', json: 'JSON file', csv: 'CSV file' }
+    const fileTypes = { source: 'supported data source', json: 'JSON file', csv: 'CSV file' }
     const file = fileTypes[fileType]
     message = `Oops! We can't find the ${file} you've entered`
     if (exception instanceof MalformedDataError) {
@@ -501,63 +420,6 @@ function plotError(exception, fileType) {
 function showErrorMessage(exception, fileType) {
   document.querySelector('.helper-description .loader-text').style.display = 'none'
   plotError(exception, fileType)
-}
-
-function plotUnauthorizedErrorMessage() {
-  let content
-  const helperDescription = d3.select('.helper-description')
-  if (!featureToggles.UIRefresh2022) {
-    content = d3.select('body').append('div').attr('class', 'input-sheet')
-    setDocumentTitle()
-
-    plotLogo(content)
-
-    const bannerText = '<div><h1>Build your own radar</h1></div>'
-
-    plotBanner(content, bannerText)
-
-    d3.selectAll('.loading').remove()
-  } else {
-    content = d3.select('main')
-    helperDescription.style('display', 'none')
-    d3.selectAll('.loader-text').remove()
-    d3.selectAll('.error-container').remove()
-  }
-  const currentUser = GoogleAuth.getEmail()
-  let homePageURL = window.location.protocol + '//' + window.location.hostname
-  homePageURL += window.location.port === '' ? '' : ':' + window.location.port
-  const goBack = '<a href=' + homePageURL + '>GO BACK</a>'
-  const message = `<strong>Oops!</strong> Looks like you are accessing this sheet using <b>${currentUser}</b>, which does not have permission.Try switching to another account.`
-
-  const container = content.append('div').attr('class', 'error-container')
-
-  const errorContainer = container.append('div').attr('class', 'error-container__message')
-
-  errorContainer.append('div').append('p').attr('class', 'error-title').html(message)
-  const newUi = featureToggles.UIRefresh2022 ? 'switch-account-button-newui' : 'switch-account-button'
-  const button = errorContainer.append('button').attr('class', `button ${newUi}`).text('Switch account')
-
-  errorContainer
-    .append('div')
-    .append('p')
-    .attr('class', 'error-subtitle')
-    .html(`or ${goBack} to try a different sheet.`)
-
-  button.on('click', () => {
-    let sheet
-    sheet = GoogleSheet(getDocumentOrSheetId(), getSheetName())
-
-    sheet.authenticate(true, false, () => {
-      if (featureToggles.UIRefresh2022 && !sheet.error) {
-        helperDescription.style('display', 'block')
-        errorContainer.remove()
-      } else if (featureToggles.UIRefresh2022 && sheet.error) {
-        helperDescription.style('display', 'none')
-      } else {
-        content.remove()
-      }
-    })
-  })
 }
 
 module.exports = Factory

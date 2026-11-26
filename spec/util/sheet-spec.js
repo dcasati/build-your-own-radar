@@ -93,7 +93,7 @@ describe('sheet', function () {
   })
 
   it('should give the sheet not found error with new message', () => {
-    const errorMessage = 'Oops! We can’t find the Google Sheet you’ve entered, please check the URL of your sheet.'
+    const errorMessage = 'Oops! We can’t find the data source you entered. Please check the URL.'
     const mockCallback = jest.fn()
     const xhrMock = { open: jest.fn(), send: jest.fn(), readyState: 4, status: 404, response: 'response' }
     jest.spyOn(window, 'XMLHttpRequest').mockImplementation(() => xhrMock)
@@ -115,7 +115,7 @@ describe('sheet', function () {
   })
 
   it('should give the sheet not found error with old message', () => {
-    const errorMessage = 'Oops! We can’t find the Google Sheet you’ve entered. Can you check the URL?'
+    const errorMessage = 'Oops! We can’t find the data source you entered. Can you check the URL?'
     const mockCallback = jest.fn()
     const xhrMock = { open: jest.fn(), send: jest.fn(), readyState: 4, status: 404, response: 'response' }
     jest.spyOn(window, 'XMLHttpRequest').mockImplementation(() => xhrMock)

@@ -1,0 +1,19 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: iq-radar
+  namespace: radar
+spec:
+  parentRefs:
+    - name: iq-radar
+      namespace: radar-ingress
+  hostnames:
+    - iq-radar.6b049970a43efd0001b31bca.westus2.aksapp.io
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: iq-radar
+          port: 80

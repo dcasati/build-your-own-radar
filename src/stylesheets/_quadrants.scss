@@ -125,13 +125,28 @@
 
     @if $UIRefresh2022 {
       path {
-        &.ring-arc-3,
-        &.ring-arc-2,
-        &.ring-arc-1,
-        &.ring-arc-0 {
-          stroke: $mist-s30;
+        &.ring-arc-3 {
+          stroke: #d7c6ec;
           stroke-width: 1;
-          fill: white;
+          fill: #f5efff;
+        }
+
+        &.ring-arc-2 {
+          stroke: #e6d39c;
+          stroke-width: 1;
+          fill: #fff8e6;
+        }
+
+        &.ring-arc-1 {
+          stroke: #b6d4fe;
+          stroke-width: 1;
+          fill: #eef5ff;
+        }
+
+        &.ring-arc-0 {
+          stroke: #b7dfc3;
+          stroke-width: 1;
+          fill: #eff8f1;
         }
       }
 

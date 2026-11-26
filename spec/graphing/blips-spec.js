@@ -227,6 +227,14 @@ describe('Blips', function () {
     expect(actual).toEqual('Trial ring, Some cool tech, No change.')
   })
 
+  it('announces new and existing flags when movement status is absent', function () {
+    const ring = { name: () => 'Preview' }
+    expect(blipAssistiveText(new Blip('New route', ring, true, '', ''))).toBe('Preview ring, New route, New.')
+    expect(blipAssistiveText(new Blip('Existing route', ring, false, '', ''))).toBe(
+      'Preview ring, Existing route, Existing.',
+    )
+  })
+
   it('should return correct assistive text for moved in blip', function () {
     const blip = {
       isGroup: () => false,

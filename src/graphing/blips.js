@@ -109,17 +109,15 @@ function findBlipCoordinates(blip, minRadius, maxRadius, startAngle, allBlipCoor
 function blipAssistiveText(blip) {
   return blip.isGroup()
     ? `\`${blip.ring().name()} ring, group of ${blip.blipText()}`
-    : `${blip.ring().name()} ring, ${blip.name()}, ${blip.status()}.`
+    : `${blip.ring().name()} ring, ${blip.name()}, ${blip.status() || (blip.isNew() ? 'New' : 'Existing')}.`
 }
 function addOuterCircle(parentSvg, order, scale = 1) {
   parentSvg
     .append('path')
     .attr('opacity', '1')
-    .attr('class', order)
-    .attr(
-      'd',
-      'M18 36C8.07 36 0 27.93 0 18S8.07 0 18 0c9.92 0 18 8.07 18 18S27.93 36 18 36zM18 3.14C9.81 3.14 3.14 9.81 3.14 18S9.81 32.86 18 32.86S32.86 26.19 32.86 18S26.19 3.14 18 3.14z',
-    )
+    .attr('class', `${order} new-blip-outline`)
+    .attr('fill-rule', 'evenodd')
+    .attr('d', 'M18 0a18 18 0 1 1 0 36a18 18 0 1 1 0-36zM18 4a14 14 0 1 1 0 28a14 14 0 1 1 0-28z')
     .style('transform', `scale(${scale})`)
 }
 
@@ -183,13 +181,13 @@ function addMovedOutLine(parentSvg, order, scale = 1) {
     .style('transform', `scale(${scale})`)
 }
 
-function drawBlipCircle(group, blip, xValue, yValue, order) {
+function drawBlipCircle(group, blip, xValue, yValue, order, radius = 12) {
   group
     .attr('transform', `scale(1) translate(${xValue - 16}, ${yValue - 16})`)
     .attr('aria-label', blipAssistiveText(blip))
   group
     .append('circle')
-    .attr('r', '12')
+    .attr('r', radius)
     .attr('cx', '18')
     .attr('cy', '18')
     .attr('class', order)
@@ -197,7 +195,7 @@ function drawBlipCircle(group, blip, xValue, yValue, order) {
 }
 
 function newBlip(blip, xValue, yValue, order, group) {
-  drawBlipCircle(group, blip, xValue, yValue, order)
+  drawBlipCircle(group, blip, xValue, yValue, order, 10)
   addOuterCircle(group, order, blip.scale)
 }
 

@@ -43,11 +43,17 @@ function renderBlipDescription(blip, ring, quadrant, tip, groupBlipTooltipText) 
       .attr('tabindex', -1)
       .on('click search-result-click', function (e) {
         e.stopPropagation()
+        if (document.body.classList.contains('iq-radar-page')) {
+          window.dispatchEvent(
+            new CustomEvent('iq-select-route', { detail: { id: String(blip.id()), trigger: e.currentTarget } }),
+          )
+          return
+        }
 
-        const expandFlag = d3.select(e.target.parentElement).classed('expand')
+        const expandFlag = blipItemDiv.classed('expand')
 
         d3.selectAll('.blip-list__item-container.expand').classed('expand', false)
-        d3.select(e.target.parentElement).classed('expand', !expandFlag)
+        blipItemDiv.classed('expand', !expandFlag)
 
         d3.selectAll('.blip-list__item-container__name').attr('aria-expanded', 'false')
         d3.select('.blip-list__item-container.expand .blip-list__item-container__name').attr('aria-expanded', 'true')
@@ -109,6 +115,16 @@ function renderBlipDescription(blip, ring, quadrant, tip, groupBlipTooltipText) 
   }
 
   const blipClick = function (e) {
+    if (document.body.classList.contains('iq-radar-page') && !blip.isGroup()) {
+      e.stopPropagation()
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+      e.preventDefault()
+      tip.hide()
+      window.dispatchEvent(
+        new CustomEvent('iq-select-route', { detail: { id: String(blip.id()), trigger: e.currentTarget } }),
+      )
+      return
+    }
     const isQuadrantView = d3.select('svg#radar-plot').classed('quadrant-view')
     const targetElement = e.target.classList.contains('blip-link') ? e.target : e.target.parentElement
     if (isQuadrantView) {
@@ -182,6 +198,10 @@ function renderQuadrantTables(quadrants, rings) {
         .classed(quadrant.order, true)
     }
 
+    const isIqRadar = document.body.classList.contains('iq-radar-page')
+    if (isIqRadar) {
+      quadrantContainer.append('h2').classed('quadrant-table__name', true).text(quadrant.quadrant.name())
+    }
     const ringNames = Array.from(
       new Set(
         quadrant.quadrant
@@ -192,7 +212,7 @@ function renderQuadrantTables(quadrants, rings) {
     )
     ringNames.forEach(function (ringName) {
       quadrantContainer
-        .append('h2')
+        .append(isIqRadar ? 'h3' : 'h2')
         .classed('quadrant-table__ring-name', true)
         .attr('data-ring-name', ringName)
         .text(ringName)

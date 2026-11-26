@@ -20,6 +20,10 @@ let quadrantScrollHandlerReference
 let scrollFlag = false
 
 function selectRadarQuadrant(order, startAngle, name) {
+  if (document.body.classList.contains('iq-radar-page')) {
+    window.dispatchEvent(new CustomEvent('iq-select-sector', { detail: { name } }))
+    return
+  }
   const noOfBlips = d3.selectAll('.quadrant-group-' + order + ' .blip-link').size()
   d3.select('#radar').classed('no-blips', noOfBlips === 0)
 
@@ -323,6 +327,12 @@ function renderRadarQuadrants(size, svg, quadrant, rings, ringCalculator, tip) {
     .on('mouseout', mouseoutQuadrant.bind({}, quadrant.order))
     .on('click', selectRadarQuadrant.bind({}, quadrant.order, quadrant.startAngle, quadrant.quadrant.name()))
     .on('keydown', function (e) {
+      if (e.target.closest('.blip-link')) return
+      if (document.body.classList.contains('iq-radar-page') && e.key === ' ') {
+        e.preventDefault()
+        selectRadarQuadrant(quadrant.order, quadrant.startAngle, quadrant.quadrant.name())
+        return
+      }
       if (e.key === 'Enter') selectRadarQuadrant(quadrant.order, quadrant.startAngle, quadrant.quadrant.name())
     })
 
@@ -426,9 +436,9 @@ function renderRadarLegends(radarElement, hasMovements) {
     .node().outerHTML
 
   if (hasMovements) {
-    legendsContainer.html(`${newImage} New ${movedImage} Moved in/out ${noChangeImage} No change`)
+    legendsContainer.html(`${newImage} New (outlined) ${movedImage} Moved in/out ${noChangeImage} No change`)
   } else {
-    legendsContainer.html(`${newImage} New ${existingImage} Existing`)
+    legendsContainer.html(`${newImage} New (outlined) ${existingImage} Existing (solid)`)
   }
 }
 

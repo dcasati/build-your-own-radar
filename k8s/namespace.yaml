@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: radar
+  labels:
+    app.kubernetes.io/name: iq-radar
+    pod-security.kubernetes.io/enforce: restricted

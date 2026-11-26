@@ -1,0 +1,72 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: iq-radar-monthly-review
+  namespace: radar
+spec:
+  schedule: '0 9 1 * *'
+  timeZone: Etc/UTC
+  suspend: true
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 900
+      template:
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: review
+              image: rgbyoakscaldovawestus2acrdcd9359f.azurecr.io/iq-radar-review:review-20261123
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: GITHUB_REPOSITORY
+                  value: dcasati/build-your-own-radar
+                - name: WEBIQ_API_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: iq-radar-review
+                      key: webiq-api-key
+                - name: AZURE_OPENAI_ENDPOINT
+                  valueFrom:
+                    secretKeyRef:
+                      name: iq-radar-review
+                      key: azure-openai-endpoint
+                - name: AZURE_OPENAI_DEPLOYMENT
+                  valueFrom:
+                    secretKeyRef:
+                      name: iq-radar-review
+                      key: azure-openai-deployment
+                - name: AZURE_OPENAI_API_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: iq-radar-review
+                      key: azure-openai-api-key
+                - name: GITHUB_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: iq-radar-review
+                      key: github-token
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  cpu: 250m
+                  memory: 256Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop:
+                    - ALL

@@ -1,0 +1,296 @@
+[
+  {
+    "name": "Microsoft 365 Copilot context",
+    "ring": "Native GA",
+    "quadrant": "Work IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Work IQ provides workplace context in Microsoft 365 Copilot experiences.</p><p><strong>Status:</strong> Native experience.</p><p><strong>Prerequisites and caveats:</strong> Content remains governed by the signed-in user's access and tenant policy. This is a Work IQ route, not a claim that every IQ connects to every Copilot surface.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/\" target=\"_blank\" rel=\"noopener noreferrer\">Work IQ overview</a></p>"
+  },
+  {
+    "name": "Copilot Studio Work IQ tool",
+    "ring": "Native GA",
+    "quadrant": "Work IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Work IQ is the default tool for new agents using the Microsoft Copilot harness.</p><p><strong>Status:</strong> Work IQ is generally available.</p><p><strong>Prerequisites and caveats:</strong> Workloads are configurable; some workloads, including Business apps in certain scenarios, have separate preview status and require preview workloads to be enabled.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq\" target=\"_blank\" rel=\"noopener noreferrer\">Work IQ in Copilot Studio</a></p>"
+  },
+  {
+    "name": "Agent Builder declarative agents",
+    "ring": "Configured",
+    "quadrant": "Work IQ",
+    "isNew": "TRUE",
+    "description": "<p><strong>Route:</strong> Agent Builder creates declarative agents for Microsoft 365 Copilot, where Work IQ is available in licensed Copilot experiences and agents.</p><p><strong>Status:</strong> Conditional route for a configured agent in the Microsoft 365 Copilot experience.</p><p><strong>Prerequisites and caveats:</strong> Agent Builder is an authoring experience; each agent's configured knowledge, user permissions, license, and tenant policy determine its access. SharePoint agents are a separate experience; SharePoint grounding alone does not establish that they use the Work IQ MCP endpoint. Do not equate SharePoint agents with the separate preview SharePoint tools in Work IQ.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/plugins/agent-builder\" target=\"_blank\" rel=\"noopener noreferrer\">Agent Builder overview</a>; <a href=\"https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/\" target=\"_blank\" rel=\"noopener noreferrer\">Work IQ overview</a>; <a href=\"https://learn.microsoft.com/en-us/sharepoint/manage-access-agents-in-sharepoint\" target=\"_blank\" rel=\"noopener noreferrer\">Agents in SharePoint</a></p>"
+  },
+  {
+    "name": "Researcher and Analyst agents",
+    "ring": "Native GA",
+    "quadrant": "Work IQ",
+    "isNew": "TRUE",
+    "description": "<p><strong>Route:</strong> Work IQ helps the prebuilt Researcher and Analyst agents reason over organizational context.</p><p><strong>Status:</strong> Documented first-party agent experience.</p><p><strong>Prerequisites and caveats:</strong> Availability and access depend on the agent, licensing, tenant policy, and the user's permissions. This does not imply every Microsoft 365 agent uses the same sources or has every IQ connection.</p><p><strong>Sources:</strong> <a href=\"https://www.microsoft.com/en-us/copilot/features/work-iq\" target=\"_blank\" rel=\"noopener noreferrer\">Work IQ in Copilot agents</a>; <a href=\"https://learn.microsoft.com/en-us/copilot/plan/copilot-overview\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft Copilot overview</a></p>"
+  },
+  {
+    "name": "Copilot Chat Work IQ grounding",
+    "ring": "Native GA",
+    "quadrant": "Work IQ",
+    "isNew": "TRUE",
+    "description": "<p><strong>Route:</strong> Microsoft Copilot Chat can use Work IQ for work-data grounding when the eligible experience and Work IQ setting are enabled.</p><p><strong>Status:</strong> Native Microsoft 365 Copilot Premium experience.</p><p><strong>Prerequisites and caveats:</strong> Basic Chat is primarily web-grounded and can use explicitly supplied content or separately configured agents; do not assume every Chat response uses Work IQ. Licensing, tenant policy, user permissions, and the Work IQ setting control access. Web grounding is a distinct route.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/copilot/plan/copilot-overview\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft Copilot experience and licensing</a></p>"
+  },
+  {
+    "name": "Work IQ MCP for Foundry agents",
+    "ring": "Configured",
+    "quadrant": "Work IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Configure Work IQ MCP as a tool for a Foundry agent.</p><p><strong>Status:</strong> Documented GA path.</p><p><strong>Prerequisites and caveats:</strong> Configure the MCP client and Microsoft Entra authentication; available data and actions depend on user permissions and tenant policy. This is an individual Work IQ-to-agent route, not a shared Microsoft IQ universal hub.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/\" target=\"_blank\" rel=\"noopener noreferrer\">Work IQ APIs and MCP</a></p>"
+  },
+  {
+    "name": "GitHub Copilot CLI Work IQ plugin",
+    "ring": "Configured",
+    "quadrant": "Work IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Install the Work IQ plugin in GitHub Copilot CLI; it configures the remote Work IQ MCP server.</p><p><strong>Status:</strong> Documented setup path.</p><p><strong>Prerequisites and caveats:</strong> Requires Copilot CLI, a Microsoft 365 account with access to the target data, plugin setup, and Microsoft Entra sign-in. Tenant policy and permissions still apply.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/quickstart/github-copilot-cli\" target=\"_blank\" rel=\"noopener noreferrer\">Connect GitHub Copilot CLI to Work IQ MCP</a></p>"
+  },
+  {
+    "name": "ChatGPT Business and Enterprise plugin",
+    "ring": "Configured",
+    "quadrant": "Work IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Install and connect the Work IQ plugin in a ChatGPT Business or Enterprise workspace.</p><p><strong>Status:</strong> Documented configured route.</p><p><strong>Prerequisites and caveats:</strong> Workspace availability and installation policies are controlled by the workspace administrator. Microsoft Entra consent, the user's Microsoft 365 access, supported interface/region, and billing setup may be required. This route does not mean every ChatGPT search uses Web IQ.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/chatgpt-plugin\" target=\"_blank\" rel=\"noopener noreferrer\">Set up Work IQ in ChatGPT</a></p>"
+  },
+  {
+    "name": "Work IQ Code plugin / MCP",
+    "ring": "Configured",
+    "quadrant": "Work IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> A Work IQ Code plugin/MCP route is documented for coding-assistant clients.</p><p><strong>Status:</strong> Route exists; live Claude authentication and behavior have not been independently verified here.</p><p><strong>Prerequisites and caveats:</strong> Treat the exact Claude client handshake and runtime behavior as unverified until tested in the target tenant; do not infer support solely from MCP compatibility.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/cli\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft Work IQ CLI</a></p>"
+  },
+  {
+    "name": "Dynamics 365 Sales, Customer Service, and Power Apps",
+    "ring": "Configured",
+    "quadrant": "Work IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Business Applications in Work IQ provides supported Dynamics 365 Sales, Customer Service, and Power Apps scenarios through Work IQ MCP and Copilot Studio.</p><p><strong>Status:</strong> Generally available for the supported applications and scenarios.</p><p><strong>Prerequisites and caveats:</strong> App/environment availability, Dataverse permissions, and administrator controls apply. Do not generalize this status to ERP or Cowork business-app integration.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/power-apps/user/use-business-apps-work-iq\" target=\"_blank\" rel=\"noopener noreferrer\">Use Business Applications in Work IQ</a></p>"
+  },
+  {
+    "name": "Dynamics 365 ERP business applications",
+    "ring": "Preview",
+    "quadrant": "Work IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Dynamics 365 finance and operations business data through Business Applications in Work IQ.</p><p><strong>Status:</strong> Preview.</p><p><strong>Prerequisites and caveats:</strong> Preview availability and supported ERP scenarios are limited; do not treat this as GA Work IQ business-app coverage.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/power-apps/maker/data-platform/business-applications-work-iq\" target=\"_blank\" rel=\"noopener noreferrer\">Business Applications in Work IQ</a></p>"
+  },
+  {
+    "name": "Business Applications in Copilot Cowork",
+    "ring": "Preview",
+    "quadrant": "Work IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Use Work IQ business-application context in Microsoft 365 Copilot Cowork.</p><p><strong>Status:</strong> Public preview.</p><p><strong>Prerequisites and caveats:</strong> Cowork business-app integration has a separate preview status from the GA Work IQ MCP and Copilot Studio routes.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/power-apps/user/use-business-apps-work-iq\" target=\"_blank\" rel=\"noopener noreferrer\">Business Applications in Work IQ availability</a></p>"
+  },
+  {
+    "name": "Anthropic Work IQ plugin",
+    "ring": "Announced",
+    "quadrant": "Work IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> An Anthropic Work IQ marketplace plugin has been announced.</p><p><strong>Status:</strong> Coming soon for this route-specific rollout; not represented as available here.</p><p><strong>Prerequisites and caveats:</strong> Microsoft's Azure Blog separately describes OpenAI and Anthropic Work IQ plugins as generally available. The sources don't reconcile whether they refer to the same Claude plugin surface or eligibility, so verify the exact marketplace listing before treating it as available.</p><p><strong>Sources:</strong> <a href=\"https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/\" target=\"_blank\" rel=\"noopener noreferrer\">Ignite 2026 Frontier announcement</a>; <a href=\"https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft Azure Blog: Microsoft IQ</a></p>"
+  },
+  {
+    "name": "Microsoft Copilot web grounding",
+    "ring": "Native GA",
+    "quadrant": "Web IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Web IQ is used for web grounding in Microsoft Copilot.</p><p><strong>Status:</strong> Native product route.</p><p><strong>Prerequisites and caveats:</strong> This route does not imply that every assistant or every web search uses Web IQ; consumer and service routing can vary.</p><p><strong>Sources:</strong> <a href=\"https://www.microsoft.com/en-us/webiq\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft Web IQ</a></p>"
+  },
+  {
+    "name": "Web IQ REST API and SDKs",
+    "ring": "Configured",
+    "quadrant": "Web IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Configure Web IQ REST APIs or supported SDKs for an application or agent.</p><p><strong>Status:</strong> Available configured route.</p><p><strong>Prerequisites and caveats:</strong> Create/access a Web IQ resource and authenticate with an API key or Microsoft Entra token. Availability of specific services is account- and permission-dependent.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/web-iq/\" target=\"_blank\" rel=\"noopener noreferrer\">Web IQ documentation</a></p>"
+  },
+  {
+    "name": "Web IQ MCP server",
+    "ring": "Configured",
+    "quadrant": "Web IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Connect an MCP-compatible client or agent to the Web IQ MCP server.</p><p><strong>Status:</strong> Documented configured route.</p><p><strong>Prerequisites and caveats:</strong> Configure the client endpoint and API key or Entra authentication. The tools exposed depend on the account's allowed service list; request access where needed.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/web-iq/integrations/mcp\" target=\"_blank\" rel=\"noopener noreferrer\">Use the Web IQ MCP server</a></p>"
+  },
+  {
+    "name": "Claude custom MCP client",
+    "ring": "Configured",
+    "quadrant": "Web IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Configure a Claude client to use the Web IQ MCP server.</p><p><strong>Status:</strong> Configured MCP route; client setup is required.</p><p><strong>Prerequisites and caveats:</strong> Configure the MCP endpoint and credentials in the client. This describes a custom MCP connection, not a packaged Claude plugin.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/web-iq/integrations/mcp\" target=\"_blank\" rel=\"noopener noreferrer\">Web IQ MCP integration</a></p>"
+  },
+  {
+    "name": "Copilot Studio custom Web IQ MCP",
+    "ring": "Preview",
+    "quadrant": "Web IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Add Web IQ as a custom MCP tool to a Copilot Studio agent.</p><p><strong>Status:</strong> Preview/setup-dependent route.</p><p><strong>Prerequisites and caveats:</strong> Requires client configuration and a Web IQ resource with permitted services. Availability can vary by tenant and preview settings.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/web-iq/integrations/mcp\" target=\"_blank\" rel=\"noopener noreferrer\">Web IQ MCP integration</a></p>"
+  },
+  {
+    "name": "Foundry Toolbox with Web IQ",
+    "ring": "Configured",
+    "quadrant": "Web IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Configure Web IQ as a tool through Foundry Toolbox.</p><p><strong>Status:</strong> Configured route.</p><p><strong>Prerequisites and caveats:</strong> This is a specific tool/client configuration, not automatic availability in every Foundry agent. Authenticate and confirm the enabled Web IQ services.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/web-iq/\" target=\"_blank\" rel=\"noopener noreferrer\">Web IQ API and integration documentation</a></p>"
+  },
+  {
+    "name": "Microsoft 365 Copilot reports and semantic models",
+    "ring": "Native GA",
+    "quadrant": "Fabric IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Ask Microsoft 365 Copilot about accessible Power BI reports and Fabric semantic models.</p><p><strong>Status:</strong> Generally available for the documented Power BI semantic-model route.</p><p><strong>Prerequisites and caveats:</strong> Users need access to the reports/models and their underlying data. This is not the same as a one-time report snapshot or a live Excel PivotTable connection.</p><p><strong>Sources:</strong> <a href=\"https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft IQ announcement</a>; <a href=\"https://learn.microsoft.com/en-us/fabric/iq/overview\" target=\"_blank\" rel=\"noopener noreferrer\">What is Fabric IQ?</a></p>"
+  },
+  {
+    "name": "Fabric Data Agent in Copilot and Teams",
+    "ring": "Configured",
+    "quadrant": "Fabric IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Publish a Fabric Data Agent to the Microsoft Copilot Agent Store for use in Copilot and Teams.</p><p><strong>Status:</strong> Documented agent-delivery path.</p><p><strong>Prerequisites and caveats:</strong> The data agent must be published and shared with users. This is delivery of a Fabric Data Agent, not a direct connection of Microsoft IQ to every Copilot or Teams experience.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/fabric/data-science/data-agent-microsoft-365-copilot\" target=\"_blank\" rel=\"noopener noreferrer\">Consume a data agent from Microsoft Copilot</a></p>"
+  },
+  {
+    "name": "Fabric IQ plugin for Copilot Cowork",
+    "ring": "Configured",
+    "quadrant": "Fabric IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Ground Cowork conversations in Power BI reports and their semantic models.</p><p><strong>Status:</strong> Generally available, as stated by the current Microsoft Learn Cowork guide.</p><p><strong>Prerequisites and caveats:</strong> Requires Cowork access, a Microsoft 365 Copilot license, and read permission to the Power BI reports and semantic models. The plugin does not ground on every Fabric item; dashboards and paginated reports are among the documented limitations.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/fabric/iq/connectors/cowork-overview\" target=\"_blank\" rel=\"noopener noreferrer\">Fabric IQ in Copilot Cowork</a></p>"
+  },
+  {
+    "name": "Fabric Data Agent in Copilot Studio",
+    "ring": "Preview",
+    "quadrant": "Fabric IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Connect a Copilot Studio agent to a Fabric Data Agent.</p><p><strong>Status:</strong> Preview route.</p><p><strong>Prerequisites and caveats:</strong> Requires a supported Fabric Data Agent, configured connection, and access to its data sources. Preview support is not public GA.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/fabric/iq/overview\" target=\"_blank\" rel=\"noopener noreferrer\">Fabric IQ overview</a></p>"
+  },
+  {
+    "name": "Fabric Ontology MCP in Copilot Studio",
+    "ring": "Preview",
+    "quadrant": "Fabric IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Connect a Copilot Studio agent to a Fabric ontology through Fabric IQ MCP.</p><p><strong>Status:</strong> Preview.</p><p><strong>Prerequisites and caveats:</strong> Requires an ontology preview item in Fabric, workspace access, and an Entra-authenticated MCP connection.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-create-agent-copilot-studio\" target=\"_blank\" rel=\"noopener noreferrer\">Create an Ontology agent in Copilot Studio</a></p>"
+  },
+  {
+    "name": "Fabric IQ tool in Foundry",
+    "ring": "Preview",
+    "quadrant": "Fabric IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Add the Fabric IQ tool to a Foundry agent to query Fabric Data Agents or Power BI semantic models.</p><p><strong>Status:</strong> Preview.</p><p><strong>Prerequisites and caveats:</strong> Requires an eligible Foundry project and access to the selected Fabric item and its underlying data. This route has source-specific behavior and permissions.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/fabric-iq\" target=\"_blank\" rel=\"noopener noreferrer\">Connect agents to Fabric with Fabric IQ</a></p>"
+  },
+  {
+    "name": "GitHub Copilot CLI Fabric IQ MCP",
+    "ring": "Configured",
+    "quadrant": "Fabric IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Configure the Fabric IQ remote MCP server in GitHub Copilot CLI.</p><p><strong>Status:</strong> Documented setup path.</p><p><strong>Prerequisites and caveats:</strong> Requires Copilot CLI, access to a supported Power BI report or semantic model, MCP configuration, and Microsoft Entra sign-in. The Fabric IQ MCP scope documented here does not include Fabric ontologies or data agents.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp\" target=\"_blank\" rel=\"noopener noreferrer\">Get started with the Fabric IQ MCP server</a></p>"
+  },
+  {
+    "name": "Fabric Ontology MCP in Visual Studio Code",
+    "ring": "Preview",
+    "quadrant": "Fabric IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Configure the Fabric Ontology MCP endpoint in Visual Studio Code.</p><p><strong>Status:</strong> Preview.</p><p><strong>Prerequisites and caveats:</strong> Requires a Fabric ontology preview item, workspace/item IDs, MCP client configuration, and authentication. This route is distinct from Fabric IQ MCP for reports and semantic models.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-mcp-server\" target=\"_blank\" rel=\"noopener noreferrer\">Use the Ontology MCP server</a></p>"
+  },
+  {
+    "name": "Copilot in Excel live semantic models",
+    "ring": "Preview",
+    "quadrant": "Fabric IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Copilot in Excel can use live Fabric/Power BI semantic model connections and PivotTables.</p><p><strong>Status:</strong> Preview.</p><p><strong>Prerequisites and caveats:</strong> Requires tenant configuration and permission to the semantic model. A one-time Power BI report snapshot is a separate workflow and is not a live semantic-model connection.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/power-bi/collaborate-share/office-integration/service-connect-excel-power-bi-datasets\" target=\"_blank\" rel=\"noopener noreferrer\">Power BI semantic models in Excel</a></p>"
+  },
+  {
+    "name": "Packaged Fabric IQ plugins for ChatGPT and Claude",
+    "ring": "Announced",
+    "quadrant": "Fabric IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Announced packaged Fabric IQ plugins bring Power BI semantic-model insights to ChatGPT and Claude.</p><p><strong>Status:</strong> Preview, coming soon; not available yet.</p><p><strong>Prerequisites and caveats:</strong> This is distinct from a custom MCP route. Do not treat the announcement as current plugin availability or as evidence that all ChatGPT or Claude queries use Fabric IQ.</p><p><strong>Sources:</strong> <a href=\"https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/bringing-trusted-fabric-iq-context-to-wherever-people-and-agents-work/5423049\" target=\"_blank\" rel=\"noopener noreferrer\">Fabric IQ ecosystem announcement</a></p>"
+  },
+  {
+    "name": "Fabric apps",
+    "ring": "Native GA",
+    "quadrant": "Fabric IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Build and publish Fabric apps that package data experiences for users.</p><p><strong>Status:</strong> Generally available.</p><p><strong>Prerequisites and caveats:</strong> App availability does not imply that every embedded conversation or data-agent feature is GA.</p><p><strong>Sources:</strong> <a href=\"https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/bringing-trusted-fabric-iq-context-to-wherever-people-and-agents-work/5423049\" target=\"_blank\" rel=\"noopener noreferrer\">Fabric IQ ecosystem announcement</a></p>"
+  },
+  {
+    "name": "Embedded semantic-model conversations in Fabric apps",
+    "ring": "Preview",
+    "quadrant": "Fabric IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Embed conversations powered by Power BI semantic models in Fabric apps.</p><p><strong>Status:</strong> Preview.</p><p><strong>Prerequisites and caveats:</strong> This is a separate capability from generally available Fabric apps.</p><p><strong>Sources:</strong> <a href=\"https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/bringing-trusted-fabric-iq-context-to-wherever-people-and-agents-work/5423049\" target=\"_blank\" rel=\"noopener noreferrer\">Fabric IQ ecosystem announcement</a></p>"
+  },
+  {
+    "name": "Embedded Fabric Data Agents in Fabric apps",
+    "ring": "Announced",
+    "quadrant": "Fabric IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Embedding Fabric Data Agents in Fabric apps has been announced.</p><p><strong>Status:</strong> Coming soon; not represented as available.</p><p><strong>Prerequisites and caveats:</strong> Do not confuse this roadmap item with GA Fabric apps or the separate Agent Store publishing route.</p><p><strong>Sources:</strong> <a href=\"https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/bringing-trusted-fabric-iq-context-to-wherever-people-and-agents-work/5423049\" target=\"_blank\" rel=\"noopener noreferrer\">Fabric IQ ecosystem announcement</a></p>"
+  },
+  {
+    "name": "Foundry agent knowledge base and retrieval",
+    "ring": "Native GA",
+    "quadrant": "Foundry IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Foundry agents use Foundry IQ knowledge bases for retrieval over configured knowledge sources.</p><p><strong>Status:</strong> Native knowledge-base/retrieval path; the REST retrieval contract is documented.</p><p><strong>Prerequisites and caveats:</strong> Knowledge sources and permission enforcement are source-specific. The separate remote MCP connection for Foundry Agent Service is documented as preview; do not flatten the API and MCP route statuses.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq\" target=\"_blank\" rel=\"noopener noreferrer\">What is Foundry IQ?</a>; <a href=\"https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-retrieve\" target=\"_blank\" rel=\"noopener noreferrer\">Query a knowledge base via API or MCP</a></p>"
+  },
+  {
+    "name": "Foundry IQ knowledge base in Copilot Studio",
+    "ring": "Configured",
+    "quadrant": "Foundry IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Connect a Copilot Studio agent using the Microsoft Copilot harness to an existing Foundry IQ knowledge base.</p><p><strong>Status:</strong> Documented configured route.</p><p><strong>Prerequisites and caveats:</strong> Users need access to the knowledge base and a supported authentication connection; the connection does not provision Foundry IQ automatically.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/foundry-iq-connect\" target=\"_blank\" rel=\"noopener noreferrer\">Connect to Foundry IQ from Copilot Studio</a></p>"
+  },
+  {
+    "name": "Foundry IQ REST agentic retrieval",
+    "ring": "Configured",
+    "quadrant": "Foundry IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Call the knowledge base retrieve action using the documented REST API or SDK.</p><p><strong>Status:</strong> Documented GA REST contract.</p><p><strong>Prerequisites and caveats:</strong> Configure the knowledge base, service endpoint, API version, and authorized identity. Preview API versions and MCP connection support are separate from the GA REST contract.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-retrieve\" target=\"_blank\" rel=\"noopener noreferrer\">Query a knowledge base via API or MCP</a></p>"
+  },
+  {
+    "name": "Foundry IQ knowledge base MCP endpoint",
+    "ring": "Configured",
+    "quadrant": "Foundry IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Connect a custom MCP-compatible client to a Foundry IQ knowledge-base endpoint.</p><p><strong>Status:</strong> Documented MCP endpoint; the API version and client/agent support determine availability.</p><p><strong>Prerequisites and caveats:</strong> Configure the endpoint and authentication. The separate Foundry Agent Service RemoteTool connection is preview; publishing a Foundry agent to Copilot or Teams is agent delivery, not direct IQ provisioning.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-retrieve\" target=\"_blank\" rel=\"noopener noreferrer\">Query a knowledge base via API or MCP</a>; <a href=\"https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/foundry-iq-connect\" target=\"_blank\" rel=\"noopener noreferrer\">Connect Foundry agents to Foundry IQ</a></p>"
+  },
+  {
+    "name": "Work IQ live knowledge source",
+    "ring": "Preview",
+    "quadrant": "Foundry IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Add Work IQ as a live remote knowledge source for Foundry IQ retrieval.</p><p><strong>Status:</strong> Preview/source-specific.</p><p><strong>Prerequisites and caveats:</strong> Remote sources query their native platform at request time. Access, supported filters, licensing, and available actions depend on the source; Work IQ can invoke actions, so review its permissions separately.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-overview\" target=\"_blank\" rel=\"noopener noreferrer\">Knowledge source overview</a>; <a href=\"https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/\" target=\"_blank\" rel=\"noopener noreferrer\">Work IQ overview</a></p>"
+  },
+  {
+    "name": "Fabric Data Agent knowledge source",
+    "ring": "Preview",
+    "quadrant": "Foundry IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Query a Fabric Data Agent as a remote knowledge source from Foundry IQ.</p><p><strong>Status:</strong> Preview/source-specific.</p><p><strong>Prerequisites and caveats:</strong> Requires a supported data agent, user-token exchange, and access to the agent and its data sources. Data-agent retrieval is distinct from indexing files or semantic models.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-retrieve\" target=\"_blank\" rel=\"noopener noreferrer\">Knowledge-base retrieval and supported sources</a></p>"
+  },
+  {
+    "name": "Remote Fabric Ontology query-time retrieval",
+    "ring": "Preview",
+    "quadrant": "Foundry IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Query a remote Fabric Ontology at retrieval time through its native interface.</p><p><strong>Status:</strong> Preview/source-specific.</p><p><strong>Prerequisites and caveats:</strong> This is different from uploading or reusing an ontology to build a Foundry IQ knowledge graph. A Fabric IQ MCP setup for ontology queries is also distinct from the Fabric IQ MCP route for Power BI reports and semantic models.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-overview\" target=\"_blank\" rel=\"noopener noreferrer\">Knowledge source overview</a>; <a href=\"https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-mcp-server\" target=\"_blank\" rel=\"noopener noreferrer\">Use the Ontology MCP server</a></p>"
+  },
+  {
+    "name": "Foundry hosted agents on AKS",
+    "ring": "Preview",
+    "quadrant": "Foundry IQ",
+    "isNew": "TRUE",
+    "description": "<p><strong>Route:</strong> Deploy Foundry hosted agents to an AKS cluster you operate using AKS AI Manager for Foundry.</p><p><strong>Status:</strong> Limited preview, announced at Microsoft Ignite 2026.</p><p><strong>Prerequisites and caveats:</strong> Microsoft provides a preview sign-up. Your team operates the cluster, node pools, networking, container registry, and storage. This is a Foundry agent hosting option, not evidence that Foundry IQ is automatically provisioned or connected.</p><p><strong>Sources:</strong> <a href=\"https://techcommunity.microsoft.com/blog/appsonazureblog/run-models-and-agents-on-your-own-kubernetes-clusters-aks-at-microsoft-ignite-20/4573912\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft Ignite 2026 AKS announcement</a>; <a href=\"https://aka.ms/byoaks-foundry-registration\" target=\"_blank\" rel=\"noopener noreferrer\">Hosted agents on AKS preview registration</a></p>"
+  },
+  {
+    "name": "Foundry IQ semantic-model knowledge source",
+    "ring": "Preview",
+    "quadrant": "Foundry IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Connect semantic-model data through a supported Foundry IQ knowledge-source configuration.</p><p><strong>Status:</strong> Preview/source-specific.</p><p><strong>Prerequisites and caveats:</strong> Supported source types and permission-aware retrieval differ. Do not infer universal OneLake or semantic-model access from the availability of the Foundry IQ knowledge base.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-overview\" target=\"_blank\" rel=\"noopener noreferrer\">Knowledge source overview</a>; <a href=\"https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq\" target=\"_blank\" rel=\"noopener noreferrer\">What is Foundry IQ?</a></p>"
+  },
+  {
+    "name": "Permission-aware OneLake retrieval",
+    "ring": "Preview",
+    "quadrant": "Foundry IQ",
+    "isNew": "FALSE",
+    "description": "<p><strong>Route:</strong> Use a supported OneLake knowledge source with end-user identity and permissions.</p><p><strong>Status:</strong> Preview/source-specific.</p><p><strong>Prerequisites and caveats:</strong> Permission-aware retrieval depends on the selected source type, identity flow, and configuration. Some OneLake paths have distinct indexed versus remote behavior; verify the exact source's limits.</p><p><strong>Sources:</strong> <a href=\"https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq\" target=\"_blank\" rel=\"noopener noreferrer\">What is Foundry IQ?</a>; <a href=\"https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-overview\" target=\"_blank\" rel=\"noopener noreferrer\">Knowledge source overview</a></p>"
+  }
+]

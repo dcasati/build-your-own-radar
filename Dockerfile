@@ -1,23 +1,16 @@
-FROM nginx:1.23.0
+FROM node:26-alpine AS build
 
-RUN apt-get update && apt-get upgrade -y
+WORKDIR /app
 
-RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash -
-RUN apt-get install -y nodejs
+COPY package.json package-lock.json ./
+RUN CYPRESS_INSTALL_BINARY=0 npm ci
 
-RUN                                                                       \
-  apt-get install -y                                                      \
-  libgtk2.0-0 libgtk-3-0 libgbm-dev libnotify-dev libgconf-2-4 libnss3    \
-  libxss1 libasound2 libxtst6 xauth xvfb g++ make
+COPY . .
+RUN npm run build:prod
 
-WORKDIR /src/build-your-own-radar
-COPY package.json ./
-COPY package-lock.json ./
-RUN npm ci
+FROM nginxinc/nginx-unprivileged:1.30-alpine
 
-COPY . ./
+COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist/ /usr/share/nginx/html/
 
-# Override parent node image's entrypoint script (/usr/local/bin/docker-entrypoint.sh),
-# which tries to run CMD as a node command
-ENTRYPOINT []
-CMD ["./build_and_start_nginx.sh"]
+EXPOSE 8080

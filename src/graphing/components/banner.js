@@ -9,7 +9,10 @@ function renderBanner(renderFullRadar) {
     const documentTitle = document.title[0].toUpperCase() + document.title.slice(1)
 
     document.title = documentTitle
-    d3.select('.hero-banner__wrapper').append('p').classed('hero-banner__subtitle-text', true).text(document.title)
+    const bannerTitle = d3.select('.hero-banner__title-text').text()
+    if (bannerTitle.trim().toLowerCase() !== documentTitle.trim().toLowerCase()) {
+      d3.select('.hero-banner__wrapper').append('p').classed('hero-banner__subtitle-text', true).text(document.title)
+    }
     d3.select('.hero-banner__title-text').on('click', renderFullRadar)
 
     addPdfCoverTitle(documentTitle)
@@ -24,12 +27,6 @@ function renderBanner(renderFullRadar) {
       .text(document.title)
       .style('cursor', 'pointer')
       .on('click', renderFullRadar)
-
-    header
-      .select('.radar-title')
-      .append('div')
-      .attr('class', 'radar-title__logo')
-      .html('<a href="https://www.thoughtworks.com"> <img src="/images/logo.png" /> </a>')
   }
 }
 
